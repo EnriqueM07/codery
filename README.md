@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Codery.mx
+
+Sitio en Astro 7 con Tailwind CSS 4, iconos de Lucide y renderizado en Cloudflare Workers. La ruta `POST /api/contacto` envía solicitudes de cotización mediante Resend.
+
+## Desarrollo local
+
+Usa Node.js 24.22.2 o una versión compatible con `engines` en `package.json`.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Para probar el envío real, define `RESEND_API_KEY` en un archivo local `.dev.vars` en la raíz. Usa una clave de prueba y ten en cuenta que el formulario tiene un destinatario fijo. La página principal se puede consultar sin la clave.
 
-## 🚀 Project Structure
+## Compilación y verificación
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+El adaptador genera la salida de Workers en `.cloudflare/output/v1/`. Después de compilar, ejecuta `npx cf deploy --prebuilt --dry-run` para validar el paquete localmente sin publicarlo.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Publicación en Cloudflare Workers
 
-Any static assets, like images, can be placed in the `public/` directory.
+El nombre del Worker es `codery-web` en `cloudflare.config.ts`. En la primera publicación, configura `RESEND_API_KEY` como secreto del Worker. Puedes pasar un archivo local `.secrets` con la línea `RESEND_API_KEY=...` a la CLI autenticada mediante `npm run deploy -- --secrets-file .secrets`. Para publicaciones posteriores con el secreto configurado, usa `npm run deploy`.
 
-## 🧞 Commands
+Si migras desde Pages, comprueba el sitio y el formulario en el nuevo Worker antes de cambiar la asociación del dominio `codery.mx`. En Workers Builds puedes usar `npm run build` para compilar y `npx cf deploy --prebuilt` para publicar.
 
-All commands are run from the root of the project, from a terminal:
+## Mantenimiento
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+El override de `css-what` se limita a SVGO 4 para incluir las correcciones de la versión 8.1.0. Revisa si se puede retirar cuando SVGO actualice su dependencia.

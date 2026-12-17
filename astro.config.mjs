@@ -6,24 +6,20 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://codery.mx",
-  adapter: cloudflare({
-    mode: "directory", // para Cloudflare Pages
-  }),
-  integrations: [
-    sitemap(), // 👈 genera sitemap.xml automáticamente
-  ],
+  adapter: cloudflare({ imageService: "passthrough" }),
+  integrations: [sitemap()],
   output: "server",
 
   env: {
     schema: {
-      // 🔐 Solo servidor, secreto (no llega nunca al cliente)
       RESEND_API_KEY: envField.string({
         context: "server",
         access: "secret",
+        optional: true,
       }),
     },
   },
   vite: {
-    plugins: [tailwindcss()], 
+    plugins: [tailwindcss()],
   },
 });

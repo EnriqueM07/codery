@@ -1,113 +1,130 @@
-<section id="proyectos" class="bg-slate-50 py-16 md:py-24">
-  <div class="mx-auto max-w-6xl px-4">
-    <header class="mx-auto mb-12 max-w-3xl text-center">
-      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">
-        Proyectos
-      </p>
+---
+import { ArrowRight } from "@lucide/astro";
+import type { ProjectType } from "../projectTypes";
 
-      <h2 class="mb-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-        Ejemplos de soluciones que podemos construir
-      </h2>
-
-      <p class="text-lg text-slate-600">
-        Estas son algunas ideas de sistemas que ayudan a empresas a controlar
-        mejor sus procesos, vender más y tomar decisiones con datos.
-      </p>
-    </header>
-
-    <div class="grid gap-8 md:grid-cols-3">
-      <article class="card-hover flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <span class="mb-5 inline-flex w-fit items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-          <i data-lucide="bar-chart-3" class="mr-2 h-4 w-4"></i>
-          Web Dashboard
-        </span>
-
-        <h3 class="mb-3 text-xl font-bold text-slate-950">
-          Panel administrativo para punto de venta
-        </h3>
-
-        <p class="mb-5 flex-grow text-sm text-slate-600">
-          Control centralizado de productos, inventario, promociones, usuarios,
-          ventas y reportes ejecutivos.
-        </p>
-
-        <div class="mb-5 rounded-2xl bg-slate-50 p-4">
-          <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-            Objetivo
-          </p>
-          <p class="text-sm font-medium text-slate-800">
-            Reducir tareas manuales y mejorar la visibilidad del negocio.
-          </p>
-        </div>
-
-        <div class="font-mono text-xs text-slate-500">
-          <span class="text-indigo-600">Angular</span> ·
-          <span class="text-sky-600">.NET</span> ·
-          <span>SQL Server</span>
-        </div>
-      </article>
-
-      <article class="card-hover flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <span class="mb-5 inline-flex w-fit items-center rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
-          <i data-lucide="map-pin-check" class="mr-2 h-4 w-4"></i>
-          Operación móvil
-        </span>
-
-        <h3 class="mb-3 text-xl font-bold text-slate-950">
-          App de captura para operación en campo
-        </h3>
-
-        <p class="mb-5 flex-grow text-sm text-slate-600">
-          Registro de visitas, evidencias fotográficas, formularios offline,
-          ubicación y seguimiento de actividades.
-        </p>
-
-        <div class="mb-5 rounded-2xl bg-slate-50 p-4">
-          <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-            Objetivo
-          </p>
-          <p class="text-sm font-medium text-slate-800">
-            Digitalizar actividades fuera de oficina y mejorar trazabilidad.
-          </p>
-        </div>
-
-        <div class="font-mono text-xs text-slate-500">
-          <span class="text-emerald-600">Ionic</span> ·
-          <span class="text-yellow-600">Firebase</span> ·
-          <span>REST API</span>
-        </div>
-      </article>
-
-      <article class="card-hover flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <span class="mb-5 inline-flex w-fit items-center rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
-          <i data-lucide="workflow" class="mr-2 h-4 w-4"></i>
-          Automatización
-        </span>
-
-        <h3 class="mb-3 text-xl font-bold text-slate-950">
-          Sistema de producción y flujo de trabajo
-        </h3>
-
-        <p class="mb-5 flex-grow text-sm text-slate-600">
-          Control de procesos, tiempos, paros, eficiencia operativa, reportes
-          y seguimiento por áreas.
-        </p>
-
-        <div class="mb-5 rounded-2xl bg-slate-50 p-4">
-          <p class="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
-            Objetivo
-          </p>
-          <p class="text-sm font-medium text-slate-800">
-            Medir operación, detectar cuellos de botella y mejorar decisiones.
-          </p>
-        </div>
-
-        <div class="font-mono text-xs text-slate-500">
-          <span class="text-pink-600">C#</span> ·
-          <span class="text-sky-600">.NET</span> ·
-          <span>SQL Server</span>
-        </div>
-      </article>
+const examples = [
+  {
+    type: "marca", title: "Una promoción en el empaque",
+    text: "Al escanear un QR en la bolsa de café, cada persona descubre una receta según su gusto y recibe un cupón para probarla.",
+    question: "¿Cómo prefieres tu café?",
+    choices: ["Caliente", "Frío"], results: ["Latte de canela", "Café con hielo"],
+  },
+  {
+    type: "catalogo", title: "Un catálogo de iluminación",
+    text: "Tus clientes eligen el acabado de una lámpara, ven cómo cambia y te piden una cotización por WhatsApp con el modelo y el color.",
+    question: "Elige el color de la lámpara",
+    choices: ["Azul", "Coral"], results: ["Luna · Azul", "Luna · Coral"],
+  },
+  {
+    type: "mobile", title: "Una app para reservar clases",
+    text: "Los alumnos consultan horarios y reservan desde el celular. El estudio gestiona el cupo y la lista de espera desde un panel web.",
+    question: "Consulta las clases por día",
+    choices: ["Lunes", "Martes"], results: ["Yoga · 08:00", "Pilates · 17:30"],
+  },
+] as const satisfies readonly {
+  type: ProjectType; title: string; text: string; question: string;
+  choices: readonly [string, string]; results: readonly [string, string];
+}[];
+---
+<section id="proyectos" class="block-pad" aria-labelledby="casos">
+  <div class="wrap">
+    <p class="kicker">Ejemplos interactivos</p>
+    <h2 id="casos">Prueba estas ideas</h2>
+    <div class="examples">
+      {examples.map(({type, title, text, question, choices, results}) => (
+        <article data-reveal>
+          <fieldset class={type}>
+            <legend class="sr-only">{question}</legend>
+            <div class="preview" aria-hidden="true">
+              <svg viewBox="0 0 240 140" fill="none">
+                <ellipse cx="120" cy="129" rx="67" ry="6" fill="currentColor" opacity=".12"/>
+                {type === "marca" && <>
+                  <path d="M159 61C205 46 201 106 157 101" stroke="#923918" stroke-width="11"/>
+                  <path d="M67 48H173V86Q173 128 120 128T67 86Z" fill="#ad401b"/>
+                  <ellipse cx="120" cy="48" rx="53" ry="12" fill="#fff0db"/>
+                  <ellipse cx="120" cy="49" rx="48" ry="9" fill="#50261c"/>
+                  <path d="M93 71Q102 98 120 72Q137 98 147 71Q149 115 120 98Q91 115 93 71" fill="#ffd296"/>
+                  <path class="first" d="M110 31q-8-6 0-13t0-12m19 25q-8-6 0-13t0-12" stroke="#ad401b" stroke-width="4" stroke-linecap="round"/>
+                  <g class="second" fill="#d9f8ff" stroke="white" stroke-width="2">
+                    <rect x="90" y="36" width="16" height="16" rx="4" transform="rotate(12 98 44)"/>
+                    <rect x="114" y="35" width="16" height="16" rx="4" transform="rotate(-18 122 43)"/>
+                    <rect x="136" y="36" width="16" height="16" rx="4" transform="rotate(17 144 44)"/>
+                  </g>
+                </>}
+                {type === "catalogo" && <>
+                  <path d="M120 55V122" stroke="currentColor" stroke-width="12"/>
+                  <path d="M78 129Q78 115 120 115T162 129Z" fill="currentColor"/>
+                  <circle cx="120" cy="65" r="25" fill="#fff5c6" stroke="white" stroke-width="4"/>
+                  <path d="M56 73a64 62 0 0 1 128 0Z" fill="currentColor"/>
+                  <path d="M60 73Q63 19 120 11Q83 34 83 73Z" fill="white" opacity=".22"/>
+                  <path d="M160 73V97" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="160" cy="100" r="4" fill="currentColor"/>
+                </>}
+                {type === "mobile" && <>
+                  <rect x="58" y="21" width="124" height="108" rx="20" fill="#fff"/>
+                  <path d="M58 54V40Q58 21 78 21H162Q182 21 182 40V54Z" fill="currentColor"/>
+                  <path d="M88 12V32M152 12V32" stroke="#122d37" stroke-width="9" stroke-linecap="round"/>
+                  <g fill="#c1ded7">
+                    {[78,106,134,162].map(x => <><circle cx={x} cy="75" r="6"/><circle cx={x} cy="103" r="6"/></>)}
+                  </g>
+                  <g class="date">
+                    <circle cx="78" cy="75" r="13" fill="currentColor"/>
+                    <path d="m72 75 4 4 8-9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </>}
+              </svg>
+              <strong class="first">{results[0]}</strong>
+              <strong class="second">{results[1]}</strong>
+            </div>
+            <div class="choices">
+              {choices.map((choice,i) => (
+                <label>
+                  <input class="sr-only" type="radio" name={type} value={i} checked={i === 0} />
+                  {choice}<span class="sr-only"> · {results[i]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="description">
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a href="#contacto" data-service={type} class="text-link">Cotizar algo similar <ArrowRight size={19} aria-hidden="true" /></a>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
+<style>
+  section { background: var(--ice); border-block: 1px solid var(--line); }
+  .examples { margin-top: 2.5rem; display: grid; gap: 1.3rem; }
+  article { display: flex; flex-direction: column; border-radius: 1.5rem; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  .description { padding: clamp(1.3rem, 2.1vw, 2rem); display: flex; flex-direction: column; flex: 1; }
+  .description p { margin-block: .9rem 1.1rem; }
+  .text-link { margin-top: auto; align-self: start; }
+  fieldset { text-align: center; padding: 1rem 1rem 1.5rem; }
+  .marca { background: #ffe9d3; color: #772809; }
+  .catalogo { background: #e1e9ff; color: #204fc8; }
+  .catalogo:has([value="1"]:checked) { background: #ffe2e2; color: #af353f; }
+  .mobile { background: #d6f5ed; color: #026855; }
+  :global([data-theme="dark"]) .marca { background: #362231; color: #ffd2ad; }
+  :global([data-theme="dark"]) .catalogo { background: #172e59; color: #a9caff; }
+  :global([data-theme="dark"]) .catalogo:has([value="1"]:checked) { background: #45222f; color: #ffb2b7; }
+  :global([data-theme="dark"]) .mobile { background: #11353a; color: #82efce; }
+  :global([data-theme="dark"]) .mobile svg { color: #08765d; }
+  .preview > svg { width: 14rem; margin: 0 auto .6rem; }
+  .preview { font-size: 1.14rem; letter-spacing: -.025em; }
+  .second, fieldset:has([value="1"]:checked) .first { display: none; }
+  fieldset:has([value="1"]:checked) .second { display: inline; }
+  .date { transition: transform .25s; }
+  fieldset:has([value="1"]:checked) .date { transform: translateX(28px); }
+  .choices { display: inline-flex; background: var(--page); border-radius: 3rem; padding: 3px; margin-top: 1rem; }
+  label { display: grid; place-items: center; position: relative; min-width: 5.8rem; min-height: 44px; border-radius: 3rem; color: var(--ink); font-size: .9rem; font-weight: 590; cursor: pointer; }
+  label:has(:checked) { background: var(--ink); color: var(--page); }
+  label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media(min-width: 42rem) and (max-width: 58.99rem) {
+    article { display: grid; grid-template-columns: 42% 1fr; }
+    fieldset { display: grid; place-content: center; }
+  }
+  @media(min-width: 59rem) { .examples { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+</style>

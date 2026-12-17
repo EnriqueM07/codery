@@ -1,124 +1,91 @@
-<section id="servicios" class="bg-white py-16 md:py-24">
-  <div class="mx-auto max-w-6xl px-4">
-    <header class="mx-auto mb-12 max-w-3xl text-center">
-      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">
-        Servicios
-      </p>
+---
+import { ArrowUpRight, PanelsTopLeft, Smartphone, Megaphone, Blocks } from "@lucide/astro";
+import { projectTypes, type ProjectType } from "../projectTypes";
 
-      <h2 class="mb-4 text-3xl font-extrabold text-slate-950 md:text-4xl">
-        Soluciones digitales para operar mejor
-      </h2>
-
-      <p class="text-lg text-slate-600">
-        No adaptamos tu negocio al software. Diseñamos software que se adapta
-        a tus procesos, objetivos y forma de trabajo.
-      </p>
-    </header>
-
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      <article class="card-hover flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50">
-          <i data-lucide="laptop" class="h-6 w-6 text-indigo-600"></i>
-        </div>
-
-        <h3 class="text-xl font-bold text-slate-950">
-          Aplicaciones Web
-        </h3>
-
-        <p class="flex-grow text-sm text-slate-600">
-          Portales, sistemas internos, paneles administrativos y plataformas
-          web listas para crecer.
-        </p>
-
-        <ul class="space-y-2 text-sm text-slate-500">
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            SPA / SSR
-          </li>
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Rendimiento y SEO
-          </li>
-        </ul>
-      </article>
-
-      <article class="card-hover flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-50">
-          <i data-lucide="smartphone" class="h-6 w-6 text-violet-600"></i>
-        </div>
-
-        <h3 class="text-xl font-bold text-slate-950">
-          Aplicaciones Móviles
-        </h3>
-
-        <p class="flex-grow text-sm text-slate-600">
-          Apps para Android y iOS enfocadas en clientes finales, operación en
-          campo o procesos internos.
-        </p>
-
-        <ul class="space-y-2 text-sm text-slate-500">
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Experiencia móvil
-          </li>
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Publicación y soporte
-          </li>
-        </ul>
-      </article>
-
-      <article class="card-hover flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50">
-          <i data-lucide="monitor-dot" class="h-6 w-6 text-cyan-600"></i>
-        </div>
-
-        <h3 class="text-xl font-bold text-slate-950">
-          Software de Escritorio
-        </h3>
-
-        <p class="flex-grow text-sm text-slate-600">
-          Sistemas para operación intensiva, intranet, reportes, producción,
-          inventario o administración.
-        </p>
-
-        <ul class="space-y-2 text-sm text-slate-500">
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Integración con hardware
-          </li>
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Sistemas legados
-          </li>
-        </ul>
-      </article>
-
-      <article class="card-hover flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50">
-          <i data-lucide="server-cog" class="h-6 w-6 text-emerald-600"></i>
-        </div>
-
-        <h3 class="text-xl font-bold text-slate-950">
-          APIs e Integraciones
-        </h3>
-
-        <p class="flex-grow text-sm text-slate-600">
-          APIs seguras, integraciones con sistemas externos, automatizaciones
-          e IA aplicada a procesos.
-        </p>
-
-        <ul class="space-y-2 text-sm text-slate-500">
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            REST APIs
-          </li>
-          <li class="flex gap-2">
-            <i data-lucide="check" class="mt-0.5 h-4 w-4 text-emerald-600"></i>
-            Swagger / OpenAPI
-          </li>
-        </ul>
-      </article>
+const groups = [
+  {
+    title: "Sitios web y comercio electrónico", icon: PanelsTopLeft,
+    description: "Presenta tu negocio, consigue registros para un lanzamiento o deja que tus clientes exploren y compren tus productos.",
+    services: ["web", "landing", "catalogo"],
+  },
+  {
+    title: "Campañas y experiencias de marca", icon: Megaphone,
+    description: "Invita a tu público a escanear un QR, registrar un ticket, participar en una trivia o canjear puntos por premios.",
+    services: ["marca", "eventos", "lealtad"],
+  },
+  {
+    title: "Apps para clientes y empleados", icon: Smartphone,
+    description: "Desarrollamos apps de reservas para clientes, portales de beneficios para empleados y software de escritorio para empresas que necesitan trabajar sin conexión.",
+    services: ["mobile", "plataforma", "desktop"],
+  },
+  {
+    title: "Integraciones, migraciones e IA", icon: Blocks,
+    description: "Conecta tu tienda con un servicio de pagos, lleva tus datos a una nueva plataforma o crea un asistente que consulte tu catálogo.",
+    services: ["api", "migracion", "ia"],
+  },
+] as const satisfies readonly { title: string; icon: typeof Smartphone; description: string; services: readonly ProjectType[] }[];
+---
+<section id="servicios" class="block-pad wrap" aria-labelledby="soluciones">
+  <div class="heading" data-reveal>
+    <div>
+      <p class="kicker">Servicios</p>
+      <h2 id="soluciones">¿Qué quieres crear?</h2>
     </div>
+    <p>Elige un servicio para cotizarlo. Si tu idea combina varios o aún estás definiendo los detalles, <a href="#contacto" data-service="otro">cuéntanos tu proyecto</a>.</p>
+  </div>
+  <div class="bento">
+    {groups.map(({icon: Icon, title, description, services}) => (
+      <article data-reveal>
+        <Icon aria-hidden="true" size={34} stroke-width={1.65} />
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <ul>
+          {services.map(type => (
+            <li>
+              <a href="#contacto" data-service={type}>
+                <span><span class="sr-only">Cotizar </span>{projectTypes[type]}</span>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
   </div>
 </section>
+<style>
+  .heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 2.5rem; }
+  .heading > p { max-width: 28rem; font-size: 1.05rem; }
+  .heading a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .bento { display: grid; gap: 1.2rem; }
+  article {
+    --accent: var(--blue);
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: clamp(1.35rem, 2.5vw, 2.4rem); border-radius: 1.5rem;
+    background: var(--ice); border: 1px solid var(--line);
+  }
+  article > :global(svg) { color: var(--accent); margin-bottom: 1.5rem; }
+  h3 { margin-bottom: .75rem; font-size: clamp(1.4rem,2vw,1.85rem); }
+  article p { margin-bottom: 1.65rem; max-width: 34rem; }
+  article:first-child { --accent: #bcd5ff; background: linear-gradient(115deg,#0a1c42,#103580); color: white; border-color: transparent; }
+  article:first-child p { color: #dfebff; }
+  article:last-child { background: #e3efff; }
+  :global([data-theme="dark"]) article:last-child { background: var(--tint); }
+  article:first-child::after, article:last-child::after {
+    content: ""; position: absolute; z-index: -1; width: 28rem; aspect-ratio: 1; right: -7rem; top: -18rem;
+    background: repeating-radial-gradient(ellipse closest-side, transparent 0 10px,#578fff55 11px 12px);
+    transform: skewX(-40deg); mask-image: linear-gradient(#000 55%,transparent);
+  }
+  ul { margin-top: auto; }
+  li { border-top: 1px solid #6f94cc55; }
+  li a { display: flex; justify-content: space-between; align-items: center; min-height: 3.1rem; gap: .75rem; font-weight: 570; letter-spacing: -.015em; }
+  li :global(svg) { color: var(--accent); flex-shrink: 0; transition: transform .2s; }
+  li a:is(:hover,:focus-visible) { color: var(--accent); }
+  li a:hover :global(svg) { transform: translate(2px,-2px); }
+  @media(min-width: 48rem) {
+    .bento { grid-template-columns: repeat(12,1fr); }
+    article { grid-column: span 5; }
+    article:first-child, article:last-child { grid-column: span 7; }
+  }
+</style>

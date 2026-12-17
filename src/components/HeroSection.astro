@@ -1,128 +1,104 @@
-<section
-  id="inicio"
-  class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-indigo-50/50 py-16 md:py-24"
->
-  <div class="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
-    <div class="flex flex-col justify-center">
-      <p
-        class="mb-4 inline-flex w-fit items-center rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-700"
-      >
-        Software a la medida · IA · Automatización
-      </p>
-
-      <h1
-        class="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-950 md:text-5xl lg:text-6xl"
-      >
-        Convierte tus procesos en
-        <span class="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
-          soluciones digitales rentables.
-        </span>
-      </h1>
-
-      <p class="mb-5 max-w-2xl text-lg text-slate-600 md:text-xl">
-        En <span class="font-semibold text-slate-900">Codery.mx</span>
-        desarrollamos aplicaciones web, móviles, APIs, paneles administrativos
-        e integraciones con IA para que tu empresa opere más rápido, con menos
-        errores y mejores datos.
-      </p>
-
-      <p class="mb-8 max-w-2xl text-sm text-slate-500 md:text-base">
-        Te ayudamos desde la idea inicial hasta la publicación, mantenimiento y
-        mejora continua de tu sistema.
-      </p>
-
-      <div class="mb-8 flex flex-col gap-4 sm:flex-row">
-        <a
-          href="#contacto"
-          class="btn-primary inline-flex min-h-[48px] items-center justify-center rounded-full bg-indigo-600 px-8 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-700"
-        >
-          Recibir cotización gratis
-          <i data-lucide="arrow-right" class="ml-2 h-5 w-5"></i>
-        </a>
-
-        <a
-          href="#servicios"
-          class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-slate-300 bg-white px-8 py-3 text-base font-semibold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
-        >
-          Ver soluciones
-        </a>
+---
+import { ArrowRight, ArrowDown } from "@lucide/astro";
+import { siAngular, siDotnet, siReact, siIonic, siFirebase, siAstro, siCloudflare } from "simple-icons";
+import StackArt from "./StackArt.astro";
+const tools = [siAngular, siDotnet, siReact, siIonic, siFirebase, siAstro, siCloudflare];
+---
+<section id="inicio" aria-labelledby="titulo">
+  <div class="hero">
+    <div class="wrap stage">
+      <div class="pitch">
+        <p class="kicker">Estudio de desarrollo en México</p>
+        <h1 id="titulo">Desarrollo web,<br />apps y software<br /><span>a tu medida.</span></h1>
+        <p class="summary">Creamos sitios para negocios, campañas interactivas para marcas y apps para clientes y equipos. También renovamos sistemas e integramos inteligencia artificial.</p>
+        <div class="actions">
+          <a class="action" href="#contacto">Cotizar mi proyecto <ArrowRight aria-hidden="true" /></a>
+          <a class="action secondary" href="#servicios">Ver servicios <ArrowDown aria-hidden="true" /></a>
+        </div>
       </div>
-
-      <div class="flex flex-wrap gap-3 text-sm text-slate-600">
-        <span class="inline-flex items-center rounded-full bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200">
-          <i data-lucide="check-circle" class="mr-2 h-4 w-4 text-emerald-600"></i>
-          Propuesta clara
-        </span>
-        <span class="inline-flex items-center rounded-full bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200">
-          <i data-lucide="check-circle" class="mr-2 h-4 w-4 text-emerald-600"></i>
-          Desarrollo escalable
-        </span>
-        <span class="inline-flex items-center rounded-full bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200">
-          <i data-lucide="check-circle" class="mr-2 h-4 w-4 text-emerald-600"></i>
-          Acompañamiento técnico
-        </span>
-      </div>
+      <StackArt />
     </div>
-
-    <!-- Panel visual -->
-    <div
-      class="relative rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-200/80"
-    >
-      <div class="mb-5 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-semibold text-slate-900">
-            Diagnóstico inicial
-          </p>
-          <p class="text-xs text-slate-500">
-            De idea a solución tecnológica
-          </p>
-        </div>
-
-        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Activo
-        </span>
-      </div>
-
-      <div class="space-y-4">
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <div class="mb-2 flex items-center justify-between">
-            <p class="text-sm font-semibold text-slate-800">Proceso actual</p>
-            <i data-lucide="workflow" class="h-5 w-5 text-indigo-600"></i>
-          </div>
-          <p class="text-sm text-slate-500">
-            Identificamos tareas repetitivas, errores manuales y puntos donde
-            puedes ahorrar tiempo.
-          </p>
-        </div>
-
-        <div class="rounded-2xl border border-indigo-100 bg-indigo-50 p-4">
-          <div class="mb-2 flex items-center justify-between">
-            <p class="text-sm font-semibold text-indigo-900">Solución propuesta</p>
-            <i data-lucide="sparkles" class="h-5 w-5 text-indigo-600"></i>
-          </div>
-          <p class="text-sm text-indigo-700">
-            Diseñamos un sistema a tu medida con módulos, usuarios, reportes,
-            automatizaciones e integraciones.
-          </p>
-        </div>
-
-        <div class="grid gap-3 sm:grid-cols-3">
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <i data-lucide="monitor" class="mx-auto mb-2 h-5 w-5 text-cyan-600"></i>
-            <p class="text-xs font-semibold text-slate-700">Web</p>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <i data-lucide="smartphone" class="mx-auto mb-2 h-5 w-5 text-indigo-600"></i>
-            <p class="text-xs font-semibold text-slate-700">Mobile</p>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
-            <i data-lucide="bot" class="mx-auto mb-2 h-5 w-5 text-emerald-600"></i>
-            <p class="text-xs font-semibold text-slate-700">IA</p>
-          </div>
-        </div>
-      </div>
+  </div>
+  <div class="stack">
+    <div class="wrap strip">
+      <h2>Tecnologías que<br /> usamos</h2>
+      <ul>
+        {tools.map(tool => (
+          <li class={tool.slug}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={tool.path} fill="currentColor" /></svg>
+            <span class:list={{"sr-only": tool.slug === "dotnet"}}>{tool.title}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: radial-gradient(ellipse 52% 83% at 81% 53%, #d7e7ff 0%, #edf5ff 65%, transparent 100%), linear-gradient(110deg,#fff,#f5f9ff);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(#477ae314 1px,transparent 1px), linear-gradient(90deg,#477ae314 1px,transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(90deg,transparent 30%,#000 81%);
+  }
+  .stage { position: relative; display: grid; align-items: center; }
+  .pitch { position: relative; z-index: 1; padding-top: 3.3rem; }
+  .kicker { font-size: clamp(.65rem, .93vw, .79rem); margin-bottom: 1.4rem; }
+  h1 { font-size: clamp(1.92rem, 9.8vw, 4.25rem); line-height: 1.045; font-weight: 680; letter-spacing: -.065em; text-wrap: initial; }
+  h1 span { color: var(--blue); }
+  .summary { font-size: clamp(1.02rem, 1.38vw, 1.24rem); letter-spacing: -.014em; line-height: 1.58; max-width: 29em; margin: 1.5rem 0 1.95rem; }
+  .actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+  .stack { border-block: 1px solid var(--line); }
+  .strip { padding-block: 1.65rem; }
+  .strip h2 { color: var(--muted); font-size: .92rem; line-height: 1.4; letter-spacing: -.015em; font-weight: 530; }
+  ul { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem .6rem; }
+  li { display: flex; align-items: center; justify-content: center; gap: .32em; font-size: clamp(.96rem, 1.7vw, 1.6rem); font-weight: 650; letter-spacing: -.055em; color: var(--muted); }
+  li svg { width: 1.4em; flex: none; }
+  .ionic, .astro { text-transform: lowercase; font-size: clamp(1.15rem, 2.1vw, 1.9rem); }
+  .ionic svg, .astro svg { width: 1.1em; }
+  .cloudflare { text-transform: uppercase; font-size: clamp(.62rem, 1.08vw, .95rem); font-weight: 800; letter-spacing: .04em; }
+  .cloudflare svg, .dotnet svg { width: 2.7em; }
+  .firebase { font-weight: 550; }
+  @media (max-width: 34rem) {
+    .actions { gap: .5rem; }
+    .action { min-height: 3rem; padding: .7rem .85rem; gap: .4rem; font-size: clamp(.78rem, 3.6vw, .95rem); }
+    .hero { background: radial-gradient(ellipse 85% 50% at 60% 80%, #dbeaff, transparent), #f9fbff; }
+    .hero::before { mask-image: linear-gradient(transparent 42%,#000); }
+  }
+  @media (max-width: 24rem) {
+    .action { flex: 1 0 100%; }
+    ul { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 53.99rem) {
+    .strip h2 { text-align: center; margin-bottom: 1.2rem; }
+    .strip br { display: none; }
+    .pitch { max-width: 37rem; margin-inline: auto; }
+  }
+  @media (min-width: 54rem) {
+    .stage { grid-template-columns: 54% 46%; }
+    .pitch { padding-block: clamp(4rem, 6.3vw, 6.4rem); }
+    h1 { font-size: min(5.35vw, 4.7rem); }
+    .summary { max-width: min(90%, 26.5em); }
+    .strip { display: flex; align-items: center; gap: 3.4vw; padding-block: clamp(1.2rem, 2.1vw, 2rem); }
+    .strip h2 { padding-right: 3.4vw; border-right: 1px solid var(--line); }
+    ul { display: flex; flex: 1; justify-content: space-between; align-items: center; }
+  }
+  @media (min-width: 54rem) and (max-width: 63rem) {
+    .action { padding-inline: 1rem; font-size: .91rem; }
+  }
+  :global([data-theme="dark"]) .hero {
+    background: radial-gradient(ellipse 58% 95% at 78% 50%, #193977, transparent 82%), var(--page);
+  }
+  :global([data-theme="dark"]) .hero::before {
+    background-image: linear-gradient(#87b6ff12 1px,transparent 1px), linear-gradient(90deg,#87b6ff12 1px,transparent 1px);
+  }
+  @media (max-width: 53.99rem) {
+    :global([data-theme="dark"]) .hero { background: radial-gradient(ellipse 95% 47% at 50% 78%,#193977,transparent), var(--page); }
+  }
+</style>

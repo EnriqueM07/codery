@@ -1,130 +1,126 @@
 ---
-import "../styles/tailwind.css";
+import "../styles/global.css";
+import { projectTypes } from "../projectTypes";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
-const {
-  title = "Codery.mx | Desarrollo de software a la medida",
-  description = "Desarrollo de software a la medida: aplicaciones web, móviles y de escritorio para empresas en México.",
-} = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/codery.jpeg", canonical);
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Codery.mx",
+  url: canonical.href,
+  logo: new URL("/favicon.svg", canonical).href,
+  description,
+  areaServed: "México",
+  email: "info@codery.mx",
+  telephone: "+522296142293",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de desarrollo",
+    itemListElement: Object.entries(projectTypes)
+      .filter(([id]) => id !== "otro")
+      .map(([, name]) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name },
+      })),
+  },
+};
 ---
-
-<html lang="es" class="scroll-smooth">
+<!doctype html>
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
-    <title>{title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#ffffff" />
-
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-
-    <!-- Open Graph básico -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Codery.mx" />
-
-    <!-- Fuente Inter -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-    />
-
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5TNWW6D6NZ"></script>
-    <script is:raw>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag("js", new Date());
-      gtag("config", "G-5TNWW6D6NZ");
-    </script>
-
-    <style>
-      :root {
-        --color-primary: #4f46e5;
-        --color-secondary: #0891b2;
-        --color-text: #0f172a;
-        --color-muted: #475569;
-        --color-bg: #f8fafc;
-      }
-
-      body {
-        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", sans-serif;
-        background: #f8fafc;
-        color: #0f172a;
-        line-height: 1.6;
-      }
-
-      section {
-        scroll-margin-top: 90px;
-      }
-
-      .btn-primary {
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          background 0.2s ease;
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 30px rgba(79, 70, 229, 0.25);
-      }
-
-      .card-hover {
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          border-color 0.2s ease;
-      }
-
-      .card-hover:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-      }
-    </style>
-  </head>
-
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
-    <slot />
-
-    <script src="https://unpkg.com/lucide@latest" is:inline></script>
     <script is:inline>
-      window.addEventListener("DOMContentLoaded", () => {
-        if (window.lucide) {
-          window.lucide.createIcons();
+      (() => {
+        const key = "codery-theme";
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        const chromeColor = document.querySelector('meta[name="theme-color"]');
+        let preference;
+        try {
+          preference = localStorage.getItem(key);
+        } catch {
+          // El tema sigue funcionando si el navegador bloquea el almacenamiento.
         }
-      });
-    </script>
 
-    <!-- Scroll suave a secciones -->
-    <script is:inline>
-      document.addEventListener("DOMContentLoaded", () => {
-        const links = document.querySelectorAll("a[href^='#']");
+        function applyTheme() {
+          const dark = preference === "dark" || (preference !== "light" && system.matches);
+          root.dataset.theme = dark ? "dark" : "light";
+          chromeColor.content = dark ? "#080f20" : "#ffffff";
+          const button = document.getElementById("theme-toggle");
+          if (button) {
+            button.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+            button.setAttribute("aria-label", button.title);
+          }
+        }
 
-        links.forEach((link) => {
-          link.addEventListener("click", (e) => {
-            const targetId = link.getAttribute("href");
-
-            if (!targetId || targetId === "#") return;
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-              e.preventDefault();
-
-              window.scrollTo({
-                top: target.offsetTop - 72,
-                behavior: "smooth",
-              });
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        window.addEventListener("storage", event => {
+          if (event.key === key || event.key === null) {
+            preference = event.newValue;
+            applyTheme();
+          }
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          applyTheme();
+          document.getElementById("theme-toggle")?.addEventListener("click", () => {
+            preference = root.dataset.theme === "dark" ? "light" : "dark";
+            applyTheme();
+            try {
+              localStorage.setItem(key, preference);
+            } catch {
+              // Mantener la selección durante esta visita.
             }
           });
         });
-      });
+      })();
     </script>
-
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Codery.mx" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Codery.mx, desarrollo web, apps y software a medida" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-5TNWW6D6NZ");
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-5TNWW6D6NZ"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("arrive");
+            observer.unobserve(entry.target);
+          }
+        });
+        document.querySelectorAll("[data-reveal]").forEach(el => observer.observe(el));
+      }
+    </script>
   </body>
 </html>

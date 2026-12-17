@@ -1,0 +1,126 @@
+---
+import { PanelsTopLeft, Smartphone, Sparkles } from "@lucide/astro";
+
+const tiles = [
+  { icon: PanelsTopLeft, x: 84, y: 134 },
+  { icon: Smartphone, x: 579, y: 225 },
+  { icon: Sparkles, x: 128, y: 423 },
+];
+const crosses = [[153,55], [600,92], [70,300], [492,503], [620,401], [242,514]];
+---
+<div class="art" aria-hidden="true">
+  <svg viewBox="0 0 660 570" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="glass" x2=".85" y2="1">
+        <stop stop-color="#eefaff"/><stop offset=".3" stop-color="#fff" stop-opacity=".76"/>
+        <stop offset=".66" stop-color="#a3cbff" stop-opacity=".8"/><stop offset="1" stop-color="#edfaff"/>
+      </linearGradient>
+      <linearGradient id="edge">
+        <stop stop-color="#598fff"/><stop offset=".018" stop-color="#ebffff"/><stop offset=".06" stop-color="#b7d9ff"/>
+        <stop offset=".31" stop-color="#6da6ff"/><stop offset=".46" stop-color="#95c5ff"/>
+        <stop offset=".501" stop-color="white"/><stop offset=".54" stop-color="#71aeff"/>
+        <stop offset=".8" stop-color="#417cff"/><stop offset=".965" stop-color="#96cbff"/>
+        <stop offset=".985" stop-color="white"/><stop offset="1" stop-color="#5089fd"/>
+      </linearGradient>
+      <linearGradient id="blue-edge">
+        <stop stop-color="#0845e7"/><stop offset=".02" stop-color="#5eaaff"/><stop offset=".065" stop-color="#3278ff"/>
+        <stop offset=".26" stop-color="#0b49f3"/><stop offset=".455" stop-color="#093ad3"/>
+        <stop offset=".5" stop-color="#608aff"/><stop offset=".54" stop-color="#0030bf"/>
+        <stop offset=".94" stop-color="#092fc5"/><stop offset=".98" stop-color="#3382ff"/><stop offset="1" stop-color="#063fea"/>
+      </linearGradient>
+      <linearGradient id="blue-top" x1="0" y1="0" x2=".68" y2="1">
+        <stop stop-color="#99deff"/><stop offset=".32" stop-color="#428bff"/><stop offset=".68" stop-color="#175bff"/><stop offset="1" stop-color="#1043ee"/>
+      </linearGradient>
+      <linearGradient id="shine" x2=".93" y2=".35">
+        <stop stop-color="white" stop-opacity=".75"/><stop offset=".6" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".28"/>
+      </linearGradient>
+      <pattern id="mesh" width="44" height="24" patternUnits="userSpaceOnUse">
+        <path d="M0 0 44 24M44 0 0 24" stroke="#3577dd" stroke-width=".8" opacity=".5"/>
+      </pattern>
+      <filter id="soft" x="-50%" y="-80%" width="200%" height="260%">
+        <feGaussianBlur stdDeviation="18"/>
+      </filter>
+      <filter id="halo" x="-50%" y="-80%" width="200%" height="260%">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+      <path id="face" d="M-188-14 -26-102 Q0-116 26-102 L188-14 Q214 0 188 14 L26 102 Q0 116 -26 102 L-188 14 Q-214 0 -188-14Z"/>
+      <path id="side" d="M-201 0 Q-201 7 -188 14 L-26 102 Q0 116 26 102 L188 14 Q201 7 201 0 V26 Q201 33 188 40 L26 128 Q0 142 -26 128 L-188 40 Q-201 33 -201 26Z"/>
+      <g id="sheet">
+        <use href="#side" fill="url(#edge)" stroke="#5695ff" stroke-width="1"/>
+        <use href="#face" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+        <use href="#face" fill="url(#mesh)" opacity=".58"/>
+        <use href="#face" transform="scale(.93)" stroke="white" stroke-width="1.7"/>
+        <path d="M-199 18 Q-198 24 -184 31 L-26 117 Q0 131 26 117 L184 31 Q198 24 199 18" stroke="white" stroke-width="2" opacity=".8"/>
+        <path d="M-199 10 Q-198 16 -184 23 L-26 109 Q0 123 26 109 L184 23 Q198 16 199 10" stroke="#fff" opacity=".48"/>
+        <g transform="matrix(1 .54 0 1 -150 47)" fill="#1756f5">
+          <rect width="26" height="5" rx="2"/><circle cx="37" cy="2" r="2.7"/><circle cx="47" cy="2" r="2.7"/>
+        </g>
+      </g>
+      <path id="code" d="M-39-40 -85 0 -39 40 M15-60 -14 60 M40-40 86 0 40 40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="joint">
+        <circle r="8" fill="#417dff" opacity=".14"/>
+        <circle r="4.3" fill="#2265ff" stroke="white" stroke-width="1.4"/>
+      </g>
+    </defs>
+    <g stroke="#6698f8" stroke-width="1.1">
+      {crosses.map(([x,y]) => <path d="M-5 0h10 M0-5v10" transform={`translate(${x} ${y})`}/>)}
+      <g opacity=".46" stroke-dasharray="4 5">
+        <path d="M-50 293 337 83 740 302M-50 399 337 189 740 408M-50 496 337 286 740 505"/>
+        <path d="M27 215 580 515M98 71 641 365M677 11 70 341M630 333 241 545"/>
+        <path d="M137 148V399M537 98V399M337 25V534"/>
+      </g>
+      <path d="M84 134v75l127 69M579 225v84l-90 49M128 423v-63l99-54" stroke="#346ffb" stroke-width="1.6"/>
+      <path d="M21 382 85 347v-38l79-43M518 161l58-32v-25l112-61M466 389l63 34v28l117 63"/>
+    </g>
+    <use href="#joint" x="84" y="209"/><use href="#joint" x="579" y="309"/>
+    <use href="#joint" x="128" y="360"/><use href="#joint" x="529" y="451"/>
+    <use href="#joint" x="576" y="104"/><use href="#joint" x="85" y="347"/>
+    <g transform="translate(337 377)">
+      <use href="#face" y="45" fill="#3777fa" opacity=".38" filter="url(#soft)"/>
+      <use href="#sheet"/>
+      <use href="#face" transform="scale(.81)" fill="#1a68ff" opacity=".62" filter="url(#soft)"/>
+    </g>
+    <g transform="translate(337 279)">
+      <use href="#sheet"/>
+      <use href="#face" transform="scale(.86)" fill="#2169fd" opacity=".68" filter="url(#soft)"/>
+      <use href="#face" transform="scale(.81)" stroke="white" stroke-width="1.5" stroke-dasharray="5 4"/>
+    </g>
+    <g transform="translate(337 169)">
+      <g class="lid">
+        <use href="#face" y="39" fill="#164bef" opacity=".22" filter="url(#soft)"/>
+        <use href="#side" fill="url(#blue-edge)" stroke="#1748cf"/>
+        <use href="#face" fill="url(#blue-top)" stroke="#9cdbff" stroke-width="2.4"/>
+        <use href="#face" transform="scale(.955)" stroke="url(#shine)" stroke-width="1.6"/>
+        <path d="M-198-3 Q-204 5 -186 15 L-26 102 Q0 116 26 102 L186 15 Q203 6 198-3" stroke="#98ddff" stroke-width="2"/>
+        <g transform="matrix(1 -.54 0 1 131 52)" fill="white">
+          {[0, 12, 24].map(x => <circle cx={x} cy="0" r="3"/>)}
+        </g>
+        <g transform="matrix(1 .52 -.95 .54 0 -7)">
+          <use href="#code" transform="translate(13 13)" stroke="#1139b4" opacity=".7" filter="url(#halo)"/>
+          <use href="#code" transform="translate(6 6)" stroke="#8dbaff"/>
+          <use href="#code" transform="translate(3 3)" stroke="#cde6ff"/>
+          <use href="#code" stroke="white"/>
+        </g>
+      </g>
+    </g>
+    {tiles.map(({icon: Icon, x, y}) =>
+      <g transform={`translate(${x} ${y})`}>
+        <rect x="-36" y="-27" width="72" height="72" rx="19" fill="#1045bf" opacity=".23" filter="url(#soft)"/>
+        <rect x="-36" y="-33" width="72" height="72" rx="19" fill="url(#edge)" stroke="#9fc5ff"/>
+        <rect x="-36" y="-37" width="72" height="72" rx="19" fill="white" stroke="#d9e6ff" stroke-width="1.6"/>
+        <Icon x="-17" y="-18" size={34} stroke-width={1.8} color="#195bfa" />
+      </g>
+    )}
+  </svg>
+</div>
+<style>
+  .art { position: relative; width: min(107%, 32rem); justify-self: center; margin: .5rem auto 1rem; pointer-events: none; }
+  .art > svg { width: 100%; height: auto; overflow: visible; }
+  @media (min-width: 54rem) {
+    .art { width: 117%; margin: 0 0 0 -9%; mask-image: linear-gradient(90deg, transparent, #000 8%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lid { animation: lift 3.6s ease-in-out 1; }
+    @keyframes lift { 50% { transform: translateY(-10px); } }
+  }
+</style>

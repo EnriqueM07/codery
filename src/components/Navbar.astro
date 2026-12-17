@@ -1,102 +1,93 @@
-<header
-  class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md"
->
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-    <!-- Logo -->
-    <a href="#inicio" class="flex items-center gap-3" aria-label="Ir al inicio">
-      <div
-        class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 shadow-md"
-      >
-        <img
-          src="/favicon.ico"
-          alt="Codery.mx"
-          class="h-7 w-7 object-contain"
-          loading="lazy"
-        />
-      </div>
-
-      <div class="leading-tight">
-        <p class="text-xl font-extrabold tracking-tight text-slate-950">
-          Codery<span class="text-indigo-600">.mx</span>
-        </p>
-        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-500">
-          Software Studio
-        </p>
-      </div>
-    </a>
-
-    <!-- Menú desktop -->
-    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-      <a href="#inicio" class="transition hover:text-indigo-600">Inicio</a>
-      <a href="#servicios" class="transition hover:text-indigo-600">Servicios</a>
-      <a href="#proyectos" class="transition hover:text-indigo-600">Proyectos</a>
-      <a href="#sobre-nosotros" class="transition hover:text-indigo-600">
-        Sobre nosotros
-      </a>
+---
+import { ArrowUpRight, Menu, Moon, Sun, X } from "@lucide/astro";
+import Brand from "./Brand.astro";
+const links = [
+  ["servicios", "Servicios"],
+  ["proyectos", "Ejemplos"],
+  ["sobre-nosotros", "Cómo trabajamos"],
+  ["preguntas", "Preguntas frecuentes"],
+];
+---
+<header>
+  <div class="wrap bar">
+    <Brand />
+    <nav aria-label="Principal">
+      {links.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}
     </nav>
-
-    <a
-      href="#contacto"
-      class="btn-primary hidden rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-700 md:inline-flex"
-    >
-      Cotización gratis
-    </a>
-
-    <!-- Botón móvil -->
-    <button
-      id="mobile-menu-toggle"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm md:hidden"
-      aria-label="Abrir menú"
-      aria-expanded="false"
-    >
-      ☰
-    </button>
+    <div class="tools">
+      <button id="theme-toggle" type="button" aria-label="Cambiar tema">
+        <Moon class="moon" size={20} aria-hidden="true" />
+        <Sun class="sun" size={21} aria-hidden="true" />
+      </button>
+      <a class="action" href="#contacto">Hablemos <ArrowUpRight aria-hidden="true" /></a>
+    </div>
+    <details>
+      <summary aria-label="Menú principal">
+        <Menu aria-hidden="true" /><X aria-hidden="true" />
+      </summary>
+      <nav aria-label="Móvil">
+        <a href="#inicio">Inicio</a>
+        {links.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}
+        <a href="#contacto">Cotizar mi proyecto</a>
+      </nav>
+    </details>
   </div>
-
-  <!-- Menú móvil -->
-  <nav
-    id="mobile-menu"
-    class="mx-auto hidden max-w-6xl flex-col gap-2 border-t border-slate-100 bg-white px-4 py-4 text-sm font-medium text-slate-700 shadow-lg md:hidden"
-  >
-    <a href="#inicio" class="block rounded-xl px-3 py-2 hover:bg-slate-100" data-mobile-link>
-      Inicio
-    </a>
-    <a href="#servicios" class="block rounded-xl px-3 py-2 hover:bg-slate-100" data-mobile-link>
-      Servicios
-    </a>
-    <a href="#proyectos" class="block rounded-xl px-3 py-2 hover:bg-slate-100" data-mobile-link>
-      Proyectos
-    </a>
-    <a href="#sobre-nosotros" class="block rounded-xl px-3 py-2 hover:bg-slate-100" data-mobile-link>
-      Sobre nosotros
-    </a>
-    <a
-      href="#contacto"
-      class="mt-2 block rounded-full bg-indigo-600 px-4 py-3 text-center text-sm font-semibold text-white shadow-md shadow-indigo-600/20"
-      data-mobile-link
-    >
-      Cotización gratis
-    </a>
-  </nav>
-
-  <script is:inline>
-    if (typeof window !== "undefined") {
-      const toggle = document.getElementById("mobile-menu-toggle");
-      const menu = document.getElementById("mobile-menu");
-
-      toggle?.addEventListener("click", () => {
-        menu?.classList.toggle("hidden");
-
-        const isOpen = !menu?.classList.contains("hidden");
-        toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      });
-
-      menu?.querySelectorAll("[data-mobile-link]").forEach((link) => {
-        link.addEventListener("click", () => {
-          menu.classList.add("hidden");
-          toggle?.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
-  </script>
 </header>
+<script>
+  const menu = document.querySelector("header details")!;
+  document.addEventListener("click", event => {
+    if (event.target instanceof Element && !menu.querySelector("summary")?.contains(event.target)) {
+      menu.removeAttribute("open");
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.hasAttribute("open")) {
+      menu.removeAttribute("open");
+      menu.querySelector("summary")?.focus();
+    }
+  });
+  menu.addEventListener("focusout", event => {
+    if (event instanceof FocusEvent && event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+      menu.removeAttribute("open");
+    }
+  });
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 20; background: var(--bar); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
+  .bar { display: flex; height: calc(var(--header) - 1px); align-items: center; gap: .75rem; }
+  .bar > nav { display: none; }
+  .tools { display: flex; align-items: center; gap: .8rem; margin-left: auto; }
+  #theme-toggle {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 50%;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  #theme-toggle:hover { background: var(--ice); color: var(--blue); border-color: var(--blue); }
+  #theme-toggle :global(svg) { transition: transform .25s; }
+  #theme-toggle:hover :global(svg) { transform: rotate(15deg); }
+  :global(html:not([data-theme])) #theme-toggle,
+  :global([data-theme="light"] .sun), :global([data-theme="dark"] .moon) { display: none; }
+  .bar .action { min-height: 2.8rem; padding: .62rem 1.15rem; border-radius: .72rem; font-size: .94rem; background: var(--ink); color: var(--page); box-shadow: none; }
+  .bar .action:hover { background: var(--blue); }
+  nav a { display: flex; align-items: center; min-height: 48px; font-weight: 520; letter-spacing: -.018em; transition: color .2s; }
+  nav a:hover { color: var(--blue); }
+  summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details:not([open]) :global(svg:last-child), details[open] summary :global(svg:first-child) { display: none; }
+  details nav { position: absolute; inset: 100% 0 auto; padding: 1rem 5.5%; background: var(--page); box-shadow: 0 20px 30px #081b361a; max-height: calc(100dvh - var(--header)); overflow-y: auto; }
+  @media (max-width: 30rem) {
+    .bar { gap: .2rem; }
+    .tools { gap: .45rem; }
+    .bar .action { font-size: .83rem; gap: .25rem; padding-inline: .7rem; }
+    .bar :global(.brand) { font-size: 1.27rem; gap: .25rem; }
+    .bar :global(.brand img) { width: 30px; }
+  }
+  @media (max-width: 24rem) { .bar .action :global(svg) { display: none; } }
+  @media (max-width: 22rem) { .bar .action { display: none; } }
+  @media (min-width: 66rem) {
+    .bar { justify-content: space-between; }
+    .tools { margin: 0; }
+    .bar > nav { display: flex; gap: clamp(1.4rem, 2.8vw, 2.7rem); font-size: .95rem; }
+    details { display: none; }
+  }
+</style>

@@ -1,16 +1,22 @@
-<footer class="border-t border-slate-200 bg-white">
-  <div
-    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-slate-500 md:flex-row"
-  >
-    <p class="text-xs">
-      © {new Date().getFullYear()} Codery.mx · Todos los derechos reservados.
-    </p>
-
-    <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold">
-      <a href="#inicio" class="transition hover:text-indigo-600">Inicio</a>
-      <a href="#servicios" class="transition hover:text-indigo-600">Servicios</a>
-      <a href="#proyectos" class="transition hover:text-indigo-600">Proyectos</a>
-      <a href="#contacto" class="transition hover:text-indigo-600">Contacto</a>
-    </div>
-  </div>
+---
+import Brand from "./Brand.astro";
+import { ArrowUp } from "@lucide/astro";
+---
+<footer class="wrap">
+  <Brand />
+  <p>© {new Date().getFullYear()} Codery.mx · México</p>
+  <nav aria-label="Pie de página">
+    <a href="#servicios">Servicios</a>
+    <a href="#proyectos">Ejemplos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#inicio" aria-label="Volver al inicio"><ArrowUp size={19} aria-hidden="true" /></a>
+  </nav>
 </footer>
+<style>
+  footer, nav, nav a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer { padding-block: 2rem; font-size: .9rem; }
+  nav a { min-height: 44px; font-weight: 540; }
+  nav a:hover { color: var(--blue); }
+  nav a:last-child { justify-content: center; width: 44px; border: 1px solid var(--line); border-radius: 50%; }
+  @media(max-width: 38rem) { footer { flex-direction: column; } nav { gap: .65rem; font-size:.8rem; } }
+</style>
