@@ -1,11 +1,15 @@
-
 import { Resend } from "resend";
-import { projectTypes } from "../../src/projectTypes";
+import { projectTypes } from "../../src/projectTypes.ts";
 
 const MAX_BODY_SIZE = 32768;
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export async function onRequest({ request, env }) {
+  if (request.method !== "POST") {
+    return Response.json(
+      { success: false },
+      { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } }
+    );
+  }
 
   const format = request.headers
     .get("content-type")
@@ -174,21 +178,4 @@ export async function onRequestPost(context) {
 
     return respond(502);
   }
-}
-
-// ==================================================
-// RESTRINGIR OTROS METODOS HTTP
-// ==================================================
-
-export function onRequest() {
-  return Response.json(
-    { success: false },
-    {
-      status: 405,
-      headers: {
-        Allow: "POST",
-        "Cache-Control": "no-store",
-      },
-    }
-  );
 }

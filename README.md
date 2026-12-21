@@ -1,6 +1,6 @@
 # Codery.mx
 
-Sitio en Astro 7 con Tailwind CSS 4, iconos de Lucide y renderizado en Cloudflare Workers. La ruta `POST /api/contacto` envía solicitudes de cotización mediante Resend.
+Sitio estático en Astro 7 con Tailwind CSS 4 y Lucide, publicado en Cloudflare Pages. La función `functions/api/contacto.js` atiende `POST /api/contacto` y envía solicitudes de cotización mediante Resend.
 
 ## Desarrollo local
 
@@ -11,22 +11,21 @@ npm ci
 npm run dev
 ```
 
-Para probar el envío real, define `RESEND_API_KEY` en un archivo local `.dev.vars` en la raíz. Usa una clave de prueba y ten en cuenta que el formulario tiene un destinatario fijo. La página principal se puede consultar sin la clave.
+El servidor de Astro permite revisar la interfaz. Para ejecutar también la API, usa Wrangler desde la raíz del proyecto como se indica abajo.
 
 ## Compilación y verificación
 
 ```sh
+node --test test/contacto.test.mjs
 npm run build
-npm run preview
+npx wrangler pages dev dist
 ```
 
-El adaptador genera la salida de Workers en `.cloudflare/output/v1/`. Después de compilar, ejecuta `npx cf deploy --prebuilt --dry-run` para validar el paquete localmente sin publicarlo.
+Las pruebas de Node simulan Resend. Con Wrangler, un POST JSON con `{}` a `/api/contacto` debe devolver 400 sin enviar correo. Para un envío real a `info@codery.mx`, define `RESEND_API_KEY` en `.dev.vars` en la raíz antes de iniciar Wrangler.
 
-## Publicación en Cloudflare Workers
+## Publicación en Cloudflare Pages
 
-El nombre del Worker es `codery-web` en `cloudflare.config.ts`. En la primera publicación, configura `RESEND_API_KEY` como secreto del Worker. Puedes pasar un archivo local `.secrets` con la línea `RESEND_API_KEY=...` a la CLI autenticada mediante `npm run deploy -- --secrets-file .secrets`. Para publicaciones posteriores con el secreto configurado, usa `npm run deploy`.
-
-Si migras desde Pages, comprueba el sitio y el formulario en el nuevo Worker antes de cambiar la asociación del dominio `codery.mx`. En Workers Builds puedes usar `npm run build` para compilar y `npx cf deploy --prebuilt` para publicar.
+Cloudflare Pages publica la rama `master` en el proyecto `codery` para `codery.mx`. Astro genera `dist/` y Pages detecta automáticamente `functions/` en la raíz del repositorio, al mismo nivel que `src/`. Mantén `RESEND_API_KEY` como secreto de producción en Pages. El comando `npm run deploy` corresponde al Worker independiente `codery-web`.
 
 ## Mantenimiento
 
